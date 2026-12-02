@@ -23,7 +23,6 @@ def students_to_json(students, path):
 def students_from_json(path):
     """
     Читает список студентов из JSON.
-    Политика обработки ошибок: strict.
     """
     file_path = Path(path)
 
