@@ -127,3 +127,38 @@ def student_from_dict(d):
         return make_student(fio=d["fio"],birthdate=d["birthdate"],group=d["group"],gpa=d["gpa"])
     except KeyError as error:
         raise ValueError(f"missing field: {error.args[0]}")
+
+    
+# if __name__ == "__main__":
+#     print("=== 1. Создание и форматирование ===")
+#     s1 = make_student("Иванов Иван Иванович", "2007-09-20", "БИВТ-26-6-1", 4)
+#     print("Словарь:", s1)
+#     print("Карточка:", format_student(s1))
+
+#     print("\n=== 2. Проверка возраста (до и после дня рождения) ===")
+#     print("На 2026-09-19 (ещё 18):", student_age(s1, today=date(2026, 9, 19)))
+#     print("На 2026-09-20 (уже 19):", student_age(s1, today=date(2026, 9, 20)))
+
+#     print("\n=== 3. Сериализация/десериализация одного словаря ===")
+#     d_copy = student_to_dict(s1)
+#     s_restored = student_from_dict(d_copy)
+#     print("Новый объект в памяти?", s1 is not d_copy)
+#     print("Восстановлено:", s_restored)
+
+#     print("\n=== 4. Тесты ошибок валидации (ожидаем ValueError) ===")
+#     bad_tests = [
+#         ("Пустое ФИО", lambda: make_student("   ", "2007-05-14", "БИВТ-26-6-1", 4.5)),
+#         ("Несуществующая дата", lambda: make_student("Петров П.П.", "2003-02-30", "БИВТ-26-6-1", 4.5)),
+#         ("Дата в будущем", lambda: make_student("Петров П.П.", "2028-01-01", "БИВТ-26-6-1", 4.5)),
+#         ("GPA больше 5", lambda: make_student("Петров П.П.", "2007-05-14", "БИВТ-26-6-1", 5.2)),
+#         ("GPA как bool", lambda: make_student("Петров П.П.", "2007-05-14", "БИВТ-26-6-1", True)),
+#         ("Лишний ключ в validate_student", lambda: validate_student({**s1, "extra": 1})),
+#         ("Пропущен ключ в student_from_dict", lambda: student_from_dict({"fio": "Иванов И.И."})),
+#         ("Неверный тип today в student_age", lambda: student_age(s1, today="2026-09-20")),
+#     ]
+
+#     for title, test_func in bad_tests:
+#         try:
+#             test_func()
+#         except ValueError as err:
+#             print(f"[OK] {title} -> ValueError: {err}")

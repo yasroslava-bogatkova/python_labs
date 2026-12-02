@@ -43,12 +43,18 @@ STUDENT_FIELDS = ("fio", "birthdate", "group", "gpa")
 ### 1. Проверка создания, форматирования и расчёта возраста (`models.py`)
 ```bash
 py -c "from src.lab08.models import make_student, format_student, student_age; from datetime import date; s = make_student('Иванов Иван Иванович', '2007-09-20', 'БИВТ-26-6-1', 4.3); print(format_student(s)); print('До ДР:', student_age(s, date(2026, 9, 19)), 'После ДР:', student_age(s, date(2026, 9, 20)))"
+``` 
+``` bash
+ py -m src.lab08.models
 ```
 ![](/images/lab08/first_test.png)
 
 ### 2. Чтение валидного JSON и сохранение результата (`serialize.py`)
 ```bash
 py -c "from src.lab08.serialize import students_from_json, students_to_json; from src.lab08.models import format_student; data = students_from_json('data/lab08/students_input.json'); print('\n'.join(format_student(s) for s in data)); students_to_json(data, 'data/lab08/students_output.json')"
+```
+``` bash
+py -m src.lab08.serialize
 ```
 ![](/images/lab08/second_test.png)
 

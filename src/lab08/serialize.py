@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from .models import student_from_dict, student_to_dict
+from .models import format_student, student_from_dict, student_to_dict
 
 
 def students_to_json(students, path):
@@ -46,3 +46,23 @@ def students_from_json(path):
             raise ValueError(f"Запись №{index}: {error}") from error
 
     return students
+
+# if __name__ == "__main__":
+#     input_path = "data/lab08/students_input.json"
+#     output_path = "data/lab08/students_output.json"
+#     bad_path = "data/lab08/student_bad.json"
+
+#     print("=== 1. Чтение валидного JSON ===")
+#     students = students_from_json(input_path)
+#     for st in students:
+#         print(" -", format_student(st))
+
+#     print("\n=== 2. Сохранение в выходной JSON ===")
+#     students_to_json(students, output_path)
+#     print(f"Успешно сохранено {len(students)} записей в {output_path}")
+
+#     print("\n=== 3. Проверка битого JSON (политика strict) ===")
+#     try:
+#         students_from_json(bad_path)
+#     except ValueError as err:
+#         print(f"[OK] Ошибка перехвачена -> {err}")
