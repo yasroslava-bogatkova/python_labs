@@ -26,38 +26,36 @@
 
 
 Запуск команд выполняется из корневой директории репозитория:
-
+## 1. Добавление студента
 ```bash
-# Добавление студента
+
 py -m src.lab09.cli_students add --fio "Смирнов Дмитрий" --birthdate 2007-03-15 --group БИВТ-26-6-2 --gpa 4.5
-
-# Вывод списка студентов (без сортировки и с сортировкой по GPA)
-py -m src.lab09.cli_students list
-py -m src.lab09.cli_students list --sort gpa
-
-# Поиск по подстроке в ФИО
-py -m src.lab09.cli_students find --q "иван"
-
-# Обновление данных студента
-py -m src.lab09.cli_students update --fio "Иванов Иван" --gpa 4.7
-
-# Удаление студента
-py -m src.lab09.cli_students remove --fio "Сидоров Алексей"
 ```
-
-
-### 1. Добавление студента
 ![](/images/lab09/added_person.png)
 
-### 2. Вывод списка (без сортировки и с сортировкой)
+## 2.Вывод списка студентов (без сортировки и с сортировкой по GPA)
+```bash
+py -m src.lab09.cli_students list
+py -m src.lab09.cli_students list --sort gpa
+```
 ![](/images/lab09/list.png)
 ![](/images/lab09/sortedbygpa.png)
 
-### 3. Поиск, обновление и удаление записей
+## 3.Поиск по подстроке в ФИО
+```bash
+py -m src.lab09.cli_students find --q "иван"
+```
 ![](/images/lab09/search.png)
+## 4.Обновление данных студент
+```bash
+py -m src.lab09.cli_students update --fio "Иванов Иван" --gpa 4.7
+```
 ![](/images/lab09/update.png)
+## 5.Удаление студента
+```bash
+py -m src.lab09.cli_students remove --fio "Сидоров Алексей"
+```
 ![](/images/lab09/remove.png)
 
-### 4. Обработка ошибки валидации (неверный GPA)
+## 6. Обработка ошибки валидации (неверный GPA)
 ![](/images/lab09/gpa_mistake.png)
-
