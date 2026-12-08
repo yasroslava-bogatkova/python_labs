@@ -63,4 +63,5 @@ py -m src.lab08.serialize
 py -c "from src.lab08.serialize import students_from_json; print(students_from_json('data/lab08/students_bad.json'))"
 ```
 ![](/images/lab08/third_test.png)
+![](/images/lab05/json2csv.png)
  
