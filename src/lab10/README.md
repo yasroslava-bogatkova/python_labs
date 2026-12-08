@@ -50,13 +50,13 @@ print(ll_repr(head))             # -> -> -> -> None
 ```bash
 python -m src.lab10.bench
 ```
+1. **Таблица результатов бенчмарка:**
+   ![](/images/lab10/bench.png)
 
 
-## Скриншоты работы
+2. **Примеры использования структур в интерпретаторе:**
+   ![](/images/lab10/structures.png)
 
-1. **Примеры использования структур в интерпретаторе:**
-   ![Использование структур](images/lab10/structures_demo.png)
-2. **Представление списка `ll_repr` до и после `ll_reverse`:**
-   ![Разворот списка](images/lab10/linked_list_reverse.png)
-3. **Таблица результатов бенчмарка:**
-   ![Бенчмарк](images/lab10/bench_table.png)
+3. **Представление списка `ll_repr` до и после `ll_reverse`:**
+   ![](/images/lab10/before_after.png)
+

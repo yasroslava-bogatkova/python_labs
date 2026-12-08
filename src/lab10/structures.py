@@ -71,3 +71,17 @@ def is_balanced(s: str) -> bool:
 
     return stack_is_empty(st)
 
+if __name__ == "__main__":
+    st = []
+    stack_push(st, 10)
+    stack_push(st, 20)
+    print("Вершина стека:", stack_peek(st))
+    print("Сняли со стека:", stack_pop(st))
+
+    q = deque()
+    queue_enqueue(q, "первый")
+    queue_enqueue(q, "второй")
+    print("Из очереди:", queue_dequeue(q))
+
+    print("Скобки ([]{}):", is_balanced("([]{})"))
+    print("Скобки ([)]:", is_balanced("([)]"))

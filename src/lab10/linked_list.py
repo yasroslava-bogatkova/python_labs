@@ -125,3 +125,13 @@ def ll_repr(head: Node | None) -> str:
         cur = cur.next
     parts.append("None")
     return " -> ".join(parts)
+
+
+if __name__ == "__main__":
+    head = ll_from_list([1, 2, 3])
+    head = ll_prepend(head, 0)
+    head = ll_append(head, 4)
+    print("До разворота:", ll_repr(head))
+
+    head = ll_reverse(head)
+    print("После разворота:", ll_repr(head))
