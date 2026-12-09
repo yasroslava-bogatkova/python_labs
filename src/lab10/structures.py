@@ -2,7 +2,7 @@ from collections import deque
 from typing import Any
 
 
-# === СТЕК (LIFO) на базе list ===
+#  СТЕК (LIFO) на базе list 
 
 def stack_push(st: list, item: Any) -> None:
     """Добавить элемент на вершину стека."""
@@ -28,7 +28,7 @@ def stack_is_empty(st: list) -> bool:
     return len(st) == 0
 
 
-# === ОЧЕРЕДЬ (FIFO) на базе collections.deque ===
+#  ОЧЕРЕДЬ (FIFO) на базе collections.deque 
 
 def queue_enqueue(q: deque, item: Any) -> None:
     """Добавить элемент в конец очереди."""
@@ -54,7 +54,7 @@ def queue_is_empty(q: deque) -> bool:
     return len(q) == 0
 
 
-# === ЗАДАЧА НА СТЕК ===
+# ЗАДАЧА НА СТЕК 
 
 def is_balanced(s: str) -> bool:
     """Проверить правильность скобочной последовательности (), [], {} одним проходом."""
