@@ -1,21 +1,13 @@
 import argparse
 import sys
 from src.lab08.models import format_student
-from src.lab09.group import (
-    add_student,
-    find_students,
-    list_students,
-    remove_student,
-    update_student,
-)
+from src.lab09.group import (add_student,find_students,list_students,remove_student,update_student)
 
 DEFAULT_DB = "data/lab09/students.csv"
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
-        description="CLI для управления базой данных студентов (CSV)"
-    )
+    parser = argparse.ArgumentParser(description="CLI для управления базой данных студентов (CSV)")
     parser.add_argument(
         "--db",
         default=DEFAULT_DB,

@@ -35,16 +35,12 @@ def load_students(path: str | Path) -> list[dict]:
     with file_path.open("r", newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         if reader.fieldnames != HEADER:
-            raise ValueError(
-                f"Неверный заголовок CSV. Ожидалось {HEADER}, получено {reader.fieldnames}"
-            )
+            raise ValueError(f"Неверный заголовок CSV. Ожидалось {HEADER}, получено {reader.fieldnames}")
 
         rows = []
         for line_num, row in enumerate(reader, start=2):
             if None in row or any(v is None for v in row.values()):
-                raise ValueError(
-                    f"Некорректное количество колонок в строке {line_num}"
-                )
+                raise ValueError(f"Некорректное количество колонок в строке {line_num}")
             rows.append(_normalize_row(row))
         return rows
 
@@ -73,9 +69,7 @@ def add_student(path: str | Path, student: dict) -> None:
 def list_students(path: str | Path, sort_by: str | None = None) -> list[dict]:
     """Получить список всех студентов с опциональной сортировкой."""
     if sort_by not in (None, "fio", "gpa"):
-        raise ValueError(
-            f"Недопустимое поле сортировки: {sort_by}. Доступны: None, 'fio', 'gpa'"
-        )
+        raise ValueError(f"Недопустимое поле сортировки: {sort_by}. Доступны: None, 'fio', 'gpa'")
 
     rows = load_students(path)
     if sort_by == "fio":
